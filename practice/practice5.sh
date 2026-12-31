@@ -64,6 +64,52 @@ function q7 {
 	       	echo "Usage: <Enter the username>"
 	fi
 }
+function q8 {
+	if  id $1 ;
+	then
+	echo "user already exists"
+else
+sudo useradd -m $1
+	fi
+}
+function q9 {
+	for u in "$@"
+	do
+	   sudo useradd -m $u
+   done
+   }
+function q10 {
+	num=10
+   while [[ $num -ge 1 ]]
+   do 
+	   echo $num
+	   num=$((num-1))
+	   
+   done
+   echo "Done"
+}
+function q11 {
+	pass=""
+	while [[ $pass != "devops123" ]]
+	do 
+		read -p "Password:" pass
+	done
+	echo "login successfull"
+
+}
+function q12 {
+	read -p "Enter any no.: " num
+	sum=0
+	while [[ $num -gt 0 ]]
+	do
+		digit=$((num%10))
+		sum=$((sum+digit))
+		num=$((num/10))
+		
+	done
+	echo "$sum"
+}
+
 "$@"
 
 
